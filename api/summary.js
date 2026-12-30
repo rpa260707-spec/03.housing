@@ -161,8 +161,8 @@ function expectedEnd(row, today) {
   const [y, m, d] = end.split('-').map(Number);
   let targetYear = y;
 
-  if (y === 2026 && end < today) targetYear = 2027;
-  else if (y === 2025) targetYear = 2026;
+  // 만료일이 지났으면 1년씩 자동 연장된 것으로 보고 다음 만료일로 (index.html 과 같은 규칙)
+  if (end < today) while (`${targetYear}${end.slice(4)}` < today) targetYear += 1;
   else if (row?.status === 'implicit' && end >= today) targetYear = y + 1;
 
   const p = (n) => String(n).padStart(2, '0');
