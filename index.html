@@ -1260,7 +1260,7 @@ main{padding:10px!important}.hero-sub{display:none!important}.hero-toolbar{width
 #tbody tr.data-row td:nth-child(4)::before{content:'부서'}#tbody tr.data-row td:nth-child(6)::before{content:'계약만료'}#tbody tr.data-row td:nth-child(7)::before{content:'예상종료'}#tbody tr.data-row td:nth-child(8)::before{content:'월세/보증금'}#tbody tr.data-row td:nth-child(9)::before{content:'주소'}#tbody tr.data-row td:nth-child(11)::before{content:'관리비 포함'}
 #tbody tr.data-row td:nth-child(8){display:block!important;text-align:left!important;padding-left:78px!important;position:relative}#tbody tr.data-row td:nth-child(8)::before{position:absolute;left:0;top:1px}#tbody tr.data-row td:nth-child(8) br{display:none}#tbody tr.data-row td:nth-child(8) .status{margin:0 0 0 6px!important;font-size:12px!important}#tbody tr.data-row .clip{max-width:none!important;white-space:normal!important;-webkit-line-clamp:3}
 #tbody tr:not(.data-row),#tbody tr:not(.data-row) td{display:block!important;white-space:normal!important}#tbody tr.data-row.selected{outline:2px solid var(--f-acc)}}
-
+h2:has(>.foldb){position:relative;padding-right:42px!important}.foldb{position:absolute;right:0;top:-4px;border:0;background:none;color:var(--f-mute);width:36px;height:32px;padding:0;cursor:pointer;display:inline-grid;place-items:center;border-radius:6px}.foldb:hover{background:var(--f-soft)}.foldb svg{width:18px;height:18px;transition:transform .15s}.folded>:not(h2){display:none!important}.folded .foldb svg{transform:rotate(-90deg)}.folded{align-self:start;min-height:0!important}.folded>h2{margin-bottom:0!important;border-bottom:0!important;padding-bottom:0!important}
 </style>
 </head>
 <body>
@@ -4025,6 +4025,17 @@ document.getElementById('railBtn').onclick=function(){var s=b.classList.toggle('
     var sel = 'a[href*="procurement-portal"], a[data-portal]';
     document.querySelectorAll(sel).forEach(function (a) { a.href = window.FITI_PORTAL; });
   })();
+</script>
+<script>
+/* 구역 접기 · 펼치기 */
+(function(){var K='fiti.fold',st={};try{st=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+document.querySelectorAll('#app .panel,section.card').forEach(function(p){var h=p.querySelector(':scope>h2');if(!h)return;
+var c0=h.cloneNode(true);c0.querySelectorAll('small,label,button,select').forEach(function(x){x.remove()});var n=c0.textContent.trim().split('\n')[0].trim(),log=/변경 이력/.test(n);if(log)n='변경 이력';
+var b=document.createElement('button');b.type='button';b.className='foldb';b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+function set(c){p.classList.toggle('folded',c);b.setAttribute('aria-expanded',String(!c));b.setAttribute('aria-label',n+(c?' 펼치기':' 접기'));b.title=c?'펼치기':'접기'}
+set(n in st?!!st[n]:log);
+b.onclick=function(e){e.stopPropagation();var c=!p.classList.contains('folded');set(c);st[n]=c;try{localStorage.setItem(K,JSON.stringify(st))}catch(x){}if(!c)window.dispatchEvent(new Event('resize'))};
+h.appendChild(b)})})();
 </script>
 </body>
 </html>
